@@ -1,0 +1,2102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>inex</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f9f9f9;
+      color: #212121;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    main { flex: 1; }
+
+    /* Navbar */
+    .navbar {
+      background: #fff !important;
+      padding: 10px 0;
+      border-bottom: 2px solid #f0f0f0;
+    }
+    .navbar-brand img { height: 40px; width: auto; }
+    .nav-link {
+      color: #212121 !important;
+      margin-left: 15px;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+    .nav-link:hover,
+    .nav-link.active { color: #d32f2f !important; }
+
+    /* Section Title */
+    .products {
+      padding: 60px 0;
+    }
+    .products h2 {
+      font-weight: 700;
+      color: #ffc107;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .products p {
+      text-align: center;
+      color: #666;
+      margin-bottom: 40px;
+    }
+
+    /* Product Cards */
+    .product-card {
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: 0.3s;
+      text-align: center;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .product-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: contain;
+      background: #fafafa;
+      padding: 10px;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+      border-color: #d32f2f;
+    }
+    .product-info {
+      padding: 12px;
+    }
+    .product-info h6 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #212121;
+    }
+    .product-info p {
+      font-size: 0.85rem;
+      color: #777;
+      margin: 0;
+    }
+
+    /* Animation keyframes */
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Subject animation */
+    .subject { opacity: 0; animation: fadeUp 0.8s ease forwards; }
+    .subject:nth-child(1) { animation-delay: 0.2s; }
+    .subject:nth-child(2) { animation-delay: 0.4s; }
+    .subject:nth-child(3) { animation-delay: 0.6s; }
+
+    /* Hover effect */
+    .subject:hover { transform: scale(1.05); transition: transform 0.3s ease; }
+
+    /* Right-side Panel */
+    .offcanvas { width: 480px; border-left: 2px solid #f0f0f0; }
+    .offcanvas-header { border-bottom: 1px solid #eee; }
+    .offcanvas-body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .offcanvas-body img {
+      max-width: 90%;
+      height: auto;
+      margin-bottom: 20px;
+      border-radius: 6px;
+      border: 1px solid #eee;
+      padding: 5px;
+      background: #fff;
+    }
+    .offcanvas-body h6 {
+      font-weight: 600;
+      margin-top: 20px;
+      margin-bottom: 10px;
+      color: #d32f2f;
+    }
+    .offcanvas-body .list-group {
+      width: 100%;
+      max-width: 300px;
+      text-align: left;
+    }
+    .list-group-item {
+      cursor: pointer;
+      border: none;
+      border-bottom: 1px solid #f1f1f1;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+    .list-group-item:hover {
+      background: #ffe9e9;
+      color: #d32f2f;
+    }
+
+    /* Footer */
+    footer {
+      background: #212121;
+      color: #fff;
+      padding: 20px 0;
+      text-align: center;
+      margin-top: auto;
+    }
+    footer a {
+      color: #fff;
+      margin-left: 15px;
+      transition: color 0.3s;
+    }
+    footer a:hover { color: #ffc107; }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg shadow-sm subject">
+  <div class="container">
+    <a class="navbar-brand" href="index.php">
+      <img src="images/i-nexphil - Copy.png" alt="i-NEX Logo" style="height:50px; width:auto;">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="product.html">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="reach.html">Branch</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.php#contact">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="distributors.html">Distributors</a></li>
+        <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Main -->
+<main>
+  <section class="products">
+    <div class="container subject">
+      <h2>Our Products</h2>
+      <p>Medical & Laboratory Supplies.</p>
+      <div class="row g-3 justify-content-center">
+
+        <!-- Syringe -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#syringe1">
+            <img src="images/image_7.png" alt="Syringe">
+            <div class="product-info">
+              <h6>Disposable Sterile Syringe</h6>
+              <p>with Needle</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Syringe without Needles -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#syringe2">
+            <img src="images/image_58.png" alt="Syringe">
+            <div class="product-info">
+              <h6>Disposable Sterile Syringe</h6>
+              <p>without needle</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Insulin Syringe -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#syringe3">
+            <img src="images/image_23.png" alt="Syringe">
+            <div class="product-info">
+              <h6>Insulin Syringe</h6>
+              <p>with needle</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cannula -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#cannula">
+            <img src="images/image_61.png" alt="cannula">
+            <div class="product-info">
+              <h6>I.V Cannula</h6>
+              <p>with wings and injection port</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Oxygen Cannula -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#cannula2">
+            <img src="images/image_17.png" alt="oxy">
+            <div class="product-info">
+              <h6>Oxygen Cannula</h6>
+              <p>nasal cannula and mask</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nebulizer Kit -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#nebulizer">
+            <img src="images/image_3.png" alt="nebulizer">
+            <div class="product-info">
+              <h6>Nebulizer Kit </h6>
+              <p>with mouthpiece standard and mask</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Infusion Set -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#infusion1">
+            <img src="images/image_16.png" alt="infusion">
+            <div class="product-info">
+              <h6>Infusion Set </h6>
+              <p>needle-free</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Infusion Set 2 -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#infusion2">
+            <img src="images/image_45.png" alt="infusion">
+            <div class="product-info">
+              <h6>Infusion Set </h6>
+              <p>with needle</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Oxygen regulator -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#oxygn">
+            <img src="images/image_53.png" alt="oxygn">
+            <div class="product-info">
+              <h6>Oxygen regulator</h6>
+              <p>medical equipment</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Connecting Tube Set  -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#conntub">
+            <img src="images/image_13.png" alt="conntub">
+            <div class="product-info">
+              <h6>Connecting Tube </h6>
+              <p>with yankauer handle</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resucitator Set  -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#resu1">
+            <img src="images/image_37.png" alt="conntub">
+            <div class="product-info">
+              <h6>Resucitator</h6>
+              <p>silicon manual and PVC-resuscitator</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blood Pressure Apparatus -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#bp">
+            <img src="images/image_20.png" alt="bp">
+            <div class="product-info">
+              <h6>Blood Pressure Apparatus</h6>
+              <p>aneriod sphygmomanometer & stethoscope w/ dual head</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gauze SWAB -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#gz">
+            <img src="images/image_33.png" alt="gz">
+            <div class="product-info">
+              <h6>Gauze SWAB</h6>
+              <p>gauze swabs sterile w/ folded edge (individually pack)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lubricating Gel -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#lub">
+            <img src="images/image_50.png" alt="lub">
+            <div class="product-info">
+              <h6>Lubricating Gel</h6>
+              <p>gel & sachet</p>
+            </div>
+          </div>
+        </div>
+
+         <!-- Digital Thermometer -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#thermo">
+            <img src="images/image_46.png" alt="thermo">
+            <div class="product-info">
+              <h6>Thermometer</h6>
+              <p>digital</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ID Bracelet -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#bracelet">
+            <img src="images/image_19.png" alt="bracelet">
+            <div class="product-info">
+              <h6>ID Bracelet</h6>
+              <p>(write-on) Adult(White) | Pedia (Blue/Pink)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Electrosurgical Pencil -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#epencil">
+            <img src="images/image_35.png" alt="epencil">
+            <div class="product-info">
+              <h6>Electrosurgical Pencil</h6>
+              <p>or electrocautery pencil</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Water Bags -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#wbag">
+            <img src="images/image_1.png" alt="wbag">
+            <div class="product-info">
+              <h6>Water Bags</h6>
+              <p>ice and hot water bag</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ear syringe -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#esyringe">
+            <img src="images/image_72.png" alt="esyringe">
+            <div class="product-info">
+              <h6>Syringe</h6>
+              <p>bulb irrigation syringe/asepto syringe & ear syringe</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gloves -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#gloves1">
+            <img src="images/image_10.png" alt="Gloves">
+            <div class="product-info">
+              <h6>Nitrile Gloves</h6>
+              <p>powder free</p>
+            </div>
+          </div>
+        </div>
+        
+         <!-- Gloves2 -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#gloves2">
+            <img src="images/image_55.png" alt="Gloves">
+            <div class="product-info">
+              <h6>Latex Gloves</h6>
+              <p>powder free</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gloves3 -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#gloves3">
+            <img src="images/image_39.png" alt="Gloves">
+            <div class="product-info">
+              <h6>Surgical Gloves</h6>
+              <p>sterile latex</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scrub Brush -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#scrb">
+            <img src="images/image_65.png" alt="scrb">
+            <div class="product-info">
+              <h6>Surgical Srub Brush</h6>
+              <p>povidone & chlorhexidine</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Laparotomy Sponges -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#spong">
+            <img src="images/image_31.png" alt="spong">
+            <div class="product-info">
+              <h6>Laparotomy Sponges</h6>
+              <p>x-ray line with loop</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Umbilical Cord Clamp -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#umbcord">
+            <img src="images/image_60.png" alt="umbcord">
+            <div class="product-info">
+              <h6>Umbilical Cord Clamp</h6>
+              <p>clamp</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Non-Breathing Mask -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#mask1">
+            <img src="images/image_11.png" alt="Mask">
+            <div class="product-info">
+              <h6>Mask</h6>
+              <p>non-breathing</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mask -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#mask2">
+            <img src="images/image_56.png" alt="Mask">
+            <div class="product-info">
+              <h6>Face Mask</h6>
+              <p>3-ply ear loop</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Urine Bag -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#ubag">
+            <img src="images/image_21.png" alt="ubag">
+            <div class="product-info">
+              <h6>Urine Bag</h6>
+              <p>2 liters with hanger</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Folet Catheter -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#foley">
+            <img src="images/image_68.png" alt="foley">
+            <div class="product-info">
+              <h6>Foley Catheter</h6>
+              <p>2 way </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Video Printing Paper -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#vpr">
+            <img src="images/image_69.png" alt="vpr">
+            <div class="product-info">
+              <h6>Video Printing Paper</h6>
+              <p>glossy & thermal</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cotton Balls -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#cttn">
+            <img src="images/image_64.png" alt="cttn">
+            <div class="product-info">
+              <h6>Cotton Balls</h6>
+              <p>(1 cotton ball = 0.5g)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Absorbent Roll -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#abr">
+            <img src="images/image_18.png" alt="abr">
+            <div class="product-info">
+              <h6>Absorbent Roll</h6>
+              <p>cotton & gauze</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bouffant Cap /Clip Cap -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#bouc">
+            <img src="images/image_27.png" alt="bouc">
+            <div class="product-info">
+              <h6>Cap</h6>
+              <p>bouffant cap /clip cap</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Patient / Isolation Gown -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#isl">
+            <img src="images/image_14.png" alt="isl">
+            <div class="product-info">
+              <h6>Isolation Gown</h6>
+              <p>patient</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Disposable Underpads -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#isl">
+            <img src="images/image_41.png" alt="isl">
+            <div class="product-info">
+              <h6>Underpads</h6>
+              <p>disposable </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shoe Cover -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#sh">
+            <img src="images/image_40.png" alt="sh">
+            <div class="product-info">
+              <h6>Shoe Cover</h6>
+              <p>disposable</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Adult Diaper -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#dia">
+            <img src="images/image_30.png" alt="dia">
+            <div class="product-info">
+              <h6>Diaper</h6>
+              <p>adult</p>
+            </div>
+          </div>
+        </div>
+
+          <!-- Bandages -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#bandag">
+            <img src="images/image_4.png" alt="bandag">
+            <div class="product-info">
+              <h6>Bandages</h6>
+              <p>plaster & elastic</p>
+            </div>
+          </div>
+        </div>
+
+          <!-- ECG Paper -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#ecg">
+            <img src="images/image_42.png" alt="ecg">
+            <div class="product-info">
+              <h6>ECG Paper</h6>
+              <p>electrocardiogram</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tape 1 -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#tape1">
+            <img src="images/image_49.png" alt="tape">
+            <div class="product-info">
+              <h6>Transparent Tape </h6>
+              <p>per rolls</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tape 2 -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#tape2">
+            <img src="images/image_67.png" alt="tape">
+            <div class="product-info">
+              <h6>Surgical Tape </h6>
+              <p>paper tape</p>
+            </div>
+          </div>
+        </div>
+
+         <!-- Tape 3 -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#tape3">
+            <img src="images/image_32.png" alt="tape">
+            <div class="product-info">
+              <h6>Adhesive Medical Tape "WHITE"</h6>
+              <p>assorted sizes (10 rolls)</p>
+            </div>
+          </div>
+        </div>
+
+         <!-- Tape 4 -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#tape4">
+            <img src="images/image_59.png" alt="tape">
+            <div class="product-info">
+              <h6>Adhesive Medical Tape "BROWN"</h6>
+              <p>rolls per box</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tape 5 -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#tape5">
+            <img src="images/image_51.png" alt="tape">
+            <div class="product-info">
+              <h6>Autoclave Tape</h6>
+              <p>per rolls</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Safet Razor -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#rzr">
+            <img src="images/image_48.png" alt="rzr">
+            <div class="product-info">
+              <h6>Disposable Safety Razor</h6>
+              <p>double blade layer</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Orthopedic Wool Padding -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#wool">
+            <img src="images/image_57.png" alt="wool">
+            <div class="product-info">
+              <h6>Wool Padding</h6>
+              <p>orthopedic </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top Tube Glass -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#tubeglass1">
+            <img src="images/labkit_image_22.png" alt="tubeglass1">
+            <div class="product-info">
+              <h6>Blood Collection Tube</h6>
+              <p>glass</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top Tube Glass -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#tubeglass2">
+            <img src="images/labkit_image_51.png" alt="tubeglass2">
+            <div class="product-info">
+              <h6>Blood Collection Tube</h6>
+              <p>plastic</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Vital Apparatus -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#extal">
+            <img src="images/labkit_image_52.png" alt="extal">
+            <div class="product-info">
+              <h6>Vital Apparatus</h6>
+              <p>exactive</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Priklance -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#prik">
+            <img src="images/labkit_image_32.png" alt="prik">
+            <div class="product-info">
+              <h6>Priklance</h6>
+              <p>blue & gray</p>
+            </div>
+          </div>
+        </div>
+
+        <!--  Blood Lancets -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#lance">
+            <img src="images/labkit_image_14.png" alt="lance">
+            <div class="product-info">
+              <h6> Blood Lancets</h6>
+              <p>soft twisted</p>
+            </div>
+          </div>
+        </div>
+
+        <!--  Stool Container -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#stl">
+            <img src="images/labkit_image_25.png" alt="stl">
+            <div class="product-info">
+              <h6> Stool Container</h6>
+              <p>sterile</p>
+            </div>
+          </div>
+        </div>
+
+        <!--   Sterile Specimen/Sputum Container -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#spc">
+            <img src="images/labkit_image_43.png" alt="spc">
+            <div class="product-info">
+              <h6>Specimen/Sputum Container</h6>
+              <p>sterile</p>
+            </div>
+          </div>
+        </div>
+
+        <!--   Urine Container -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#ur">
+            <img src="images/labkit_image_18.png" alt="ur">
+            <div class="product-info">
+              <h6>Urine Container</h6>
+              <p>pediatric & sterile</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Reagent Strips for Urinalysis -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#urin">
+            <img src="images/labkit_image_4.png" alt="urin">
+            <div class="product-info">
+              <h6>Reagent Strips </h6>
+              <p>for urinalysis</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Needle Adapter -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#nee">
+            <img src="images/labkit_image_35.png" alt="nee">
+            <div class="product-info">
+              <h6>Needle Adapter </h6>
+              <p>adapter</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Multi-sample Needle -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#munee">
+            <img src="images/labkit_image_20.png" alt="munee">
+            <div class="product-info">
+              <h6>Needle</h6>
+              <p>multi-sample</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pipettes -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#pip">
+            <img src="images/labkit_image_55.png" alt="pip">
+            <div class="product-info">
+              <h6>Pipettes</h6>
+              <p>blue & yellow</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Glass Slide -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#gls">
+            <img src="images/labkit_image_38.png" alt="gls">
+            <div class="product-info">
+              <h6>Glass Slides</h6>
+              <p>frosted & plain</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- dengue rapid test -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#deng1">
+            <img src="images/rapid_image_10.png" alt="deng1">
+            <div class="product-info">
+              <h6>Dengue IgG/IgM Rapid Test Cassette</h6>
+              <p>test kit</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dengue NS1 -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#den2">
+            <img src="images/rapid_image_4.png" alt="den2">
+            <div class="product-info">
+              <h6>Dengue NS1 Rapid Test Cassette</h6>
+              <p>test kit</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Typhoid Test Kit -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#deng3">
+            <img src="images/rapid_image_13.png" alt="deng3">
+            <div class="product-info">
+              <h6>Typhoid Rapid Test Cassette</h6>
+              <p>test kit</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cardiac Test Kit -->
+        <div class="col-6 col-md-3">
+          <div class="product-card" data-bs-toggle="offcanvas" data-bs-target="#deng4">
+            <img src="images/rapid_image_9.png" alt="deng4">
+            <div class="product-info">
+              <h6>Cardiac Rapid Test Cassette</h6>
+              <p>test kit</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Offcanvas Panels -->
+
+<!-- Syringe Panel -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="syringe1">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Disposable Sterile Syringe with Needle</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_7.png" alt="Syringe">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_7.png')">Luer Slip 1CC 25G x 5/8"</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_36.png')">Luer Slip 1CC 26G x 1/2"</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_66.png')">Luer Lock 3CC 23G x 1"</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_5.png')">Luer Lock 5CC 23G x 1"</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_29.png')">Luer Lock 10CC 23G x 1"</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_9.png')">Luer Lock 10CC 21G x 1½"</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_38.png')">Luer Lock 10CC 18G x 1½"</button>
+    </div>
+  </div>
+</div>
+
+<!-- Syringe without Needles Panel -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="syringe2">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Disposable Sterile Syringe without Needle</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_58.png" alt="Syringe">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_58.png')">Luer Slip tip | Eccentric 20CC</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_44.png')">Luer Slip tip | Eccentric 50CC</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_15.png')">Luer Lock tip | Centered 20CC</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_2.png')">Luer Lock tip | Centered 50CC</button>
+    </div>
+  </div>
+</div>
+
+<!-- Insulin Syringe -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="syringe3">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Insulin Syringe with Needle</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_23.png" alt="Syringe">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_23.png')">0.5CC 30G x 3/8"</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_52.png')">1CC 29G x 1/2"</button>
+    </div>
+  </div>
+</div>
+
+<!-- I.V Cannula Tape -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="cannula">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">I.V Cannula with wings and injection port</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_61.png" alt="cannula">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_61.png')">Green G18 x 32mm</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_61.png')">Pink G20 x 32mm</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_61.png')">Blue G22 x 25mm</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_61.png')">Yellow G24 x 19mm</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_61.png')">Violet G26 x 16mm</button>
+    </div>
+  </div>
+</div>
+
+<!-- Oxygen Cannula Set -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="cannula2">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Oxygen Cannula and Mask </h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_17.png" alt="cannula2">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_17.png')">Oxygen Nasal Cannula Adult | Pedia</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_43.png')">Oxygen Mask Adult | Pedia</button>
+    </div>
+  </div>
+</div>
+
+<!-- Nebulizer Kit Set -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="nebulizer">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Nebulizer Kit with Mouthpiece/Mask </h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_3.png" alt="nebulizer">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_3.png')">Nebulizer Kit with Mouthpiece Standard</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_26.png')">Nebulizer Kit with Mask Adult | Pedia</button>
+    </div>
+  </div>
+</div>
+
+<!-- Infusion Set -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="infusion1">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Infustion Set w/ needle-free </h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_16.png" alt="infusion1">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_16.png')">Macroset/Adult - 20dp/ml</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_16.png')">Microset/Pedia - 60dp/ml</button>
+    </div>
+  </div>
+</div>
+
+<!-- Infusion Set 2 -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="infusion2">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Infustion Set w/ needle </h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_45.png" alt="infusion2">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_45.png')">Macroset/Adult - 20dp/ml</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_45.png')">Microset/Pedia - 60dp/ml</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_70.png')">150ml Burette & Floater</button>
+    </div>
+  </div>
+</div>
+
+<!-- Oxygen Regulator Set -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="oxygn">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Medical Oxygen Regulator </h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_53.png" alt="oxygn">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_53.png')">Medical Oxygen Regulator - Male Connector</button>
+    </div>
+  </div>
+</div>
+
+<!-- Connecting Tube Set -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="conntub">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Connecting Tube with Yankauer Handle </h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_13.png" alt="conntub">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_13.png')">3/16 | L: 210cm</button>
+    </div>
+  </div>
+</div>
+
+<!-- Resucitator Set -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="resu1">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Silicon Manual Resucitator and PVC Resucitator </h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_37.png" alt="resu">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_37.png')">Silicon Manual Resuscitator Adult | Pedia | Neonate</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_62.png')">PVC-Resuscitator Adult | Pedia | Neonate</button>
+    </div>
+  </div>
+</div>
+
+<!-- Blood Pressure Apparatus -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="bp">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Aneriod Sphygmomanometer & Stethoscope w/ Dual Head </h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_20.png" alt="bp">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_20.png')">Aneriod Sphygmomanometer</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_71.png')">Stethoscope with Dual Head</button>
+    </div>
+  </div>
+</div>
+
+<!-- Gauze SWAB -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="gz">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Gauze Swabs Sterile w/ Folded Edge (individually pack)</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_33.png" alt="gz">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_33.png')">Gauze Swab 3x3, 8ply (19 x 15 mesh)</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_33.png')">Gauze Swab 4x4, 8ply (19 x 15 mesh)</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_33.png')">Gauze Swab 2x2, 8ply (19 x 15 mesh)</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_33.png')">Gauze Swab 3x3, 8ply (28 x 24 mesh)</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_33.png')">Gauze Swab 4x4, 8ply (28 x 24 mesh)</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_63.png')">Gauze Swabs Sterile w/ Folded Edge (individually pack) 4 x 4"8ply | 28 x 24 mesh</button>
+    </div>
+  </div>
+</div>
+
+<!-- Lubricating Gel -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="lub">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Lubricating Gel Tube & Sachet</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_50.png" alt="lub">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_50.png')">Tube 150g</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_8.png')">Sachet 5g</button>
+    </div>
+  </div>
+</div>
+
+<!-- Digital Thermometer -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="thermo">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Digital Thermometer</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_46.png" alt="thermo">
+    <h6>Available Options</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_46.png')">Digital Thermometer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ID Bracelet -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="bracelet">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">ID Bracelet (write-on)</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_19.png" alt="bracelet">
+    <h6>Available Options</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_19.png')">Adult(White)</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_19.png')">Pedia (Blue/Pink)</button>
+    </div>
+  </div>
+</div>
+
+<!-- Electrosurgical Pencil -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="epencil">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Disposable Electrosurgical Pencil or Electrocautery Pencil</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_35.png" alt="epencil">
+    <h6>Available Options</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_35.png')">Disposable Electrosurgical Pencil or Electrocautery Pencil</button>
+    </div>
+  </div>
+</div>
+
+<!-- Water Bags -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="wbag">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Ice and Hot Water Bags</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_1.png" alt="wbag">
+    <h6>Available Options</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_1.png')">Ice Bag: 6" & 9" | Yellow</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_25.png')">Hot Water Bag: 500ml, 1L & 2L</button>
+    </div>
+  </div>
+</div>
+
+<!-- ear syringe -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="esyringe">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Bulb Irrigation Syringe/Asepto Syringe & Ear Syringe</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_72.png" alt="esyringe">
+    <h6>Available Options</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_72.png')">Bulb Irrigation Syringe/Asepto Syringe: 60ml</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_34.png')">Ear Syringe: 30ml, 60ml</button>
+    </div>
+  </div>
+</div>
+
+<!-- Gloves Panel -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="gloves1">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Powder Free Nitrile Examination Gloves</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_10.png" alt="Gloves">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_10.png')">Small</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_10.png')">Medium</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_10.png')">Large</button>
+    </div>
+  </div>
+</div>
+
+<!-- Gloves Panel 2 -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="gloves2">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Powder Free Latex Examination Gloves</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_55.png" alt="Gloves">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_55.png')">Small</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_55.png')">Medium</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_55.png')">Large</button>
+    </div>
+  </div>
+</div>
+
+<!-- Gloves Panel 3 -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="gloves3">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Sterile Latex Surgical Gloves</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_39.png" alt="Gloves">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_39.png')">6</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_39.png')">6.5</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_39.png')">7</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_39.png')">7.5</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_39.png')">8</button>
+    </div>
+  </div>
+</div>
+
+<!-- Surigical Scrub Brush -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="scrb">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Surigical Scrub Brush povidone & chlorhexidine</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_65.png" alt="scrb">
+    <h6>Available Options</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_65.png')">Surgical Scrub Brush with Povidone</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_22.png')">Surgical Scrub Brush with Chlorhexidine</button>
+    </div>
+  </div>
+</div>
+
+<!-- Laparotomy Sponges -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="spong">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Laparotomy Sponges x-ray line with loop</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_31.png" alt="spong">
+    <h6>Available Options</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_31.png')">28 x 24 x-ray line, with loop</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_31.png')">8 x 12 x 12 ply</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_31.png')">12 x 12 x 12 ply</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_31.png')">18 x 18 x 12 ply</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_31.png')">8 x 36 x 12 ply</button>
+    </div>
+  </div>
+</div>
+
+<!-- Umbilical Cord Clamp -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="umbcord">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Umbilical Cord Clamp</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_60.png" alt="umbcord">
+    <h6>Available Options</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_60.png')">5cm</button>
+    </div>
+  </div>
+</div>
+
+<!-- Non-breathing Mask Panel -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="mask1">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Non-Breathing Mask</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_11.png" alt="Mask">
+    <h6>Available Options</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_11.png')">Adult | Pedia</button>
+    </div>
+  </div>
+</div>
+
+<!-- Mask Panel -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="mask2">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Disposable Face Mask</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_56.png" alt="Mask">
+    <h6>Available Options</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_56.png')">3-Ply with Ear Loop (Blue)</button>
+    </div>
+  </div>
+</div>
+
+<!-- Urine Bag -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="ubag">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Urine Bag 2 Liters with hanger</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_21.png" alt="ubag">
+    <h6>Available Options</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_21.png')">Sachet 5g</button>
+    </div>
+  </div>
+</div>
+
+<!-- Foley Catheter -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="foley">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">2way Foley Catheter</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_68.png" alt="foley">
+    <h6>Available Options</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_68.png')">Fr.10, Fr.12</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_68.png')">Fr.14, Fr.16</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_68.png')">Fr.18, Fr.20</button>
+    </div>
+  </div>
+</div>
+
+<!-- Video Printing Paper -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="vpr">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Glossy & Thermal Video Printing Paper</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_69.png" alt="vpr">
+    <h6>Available Options</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_69.png')">Glossy Thermal Video Printer Paper - W: 110mm x L: 20M</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_28.png')">Thermal Video Printer Paper - Width: 80mm x Dia: 70mm</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_54.png')">Thermal Video Printer Paper - Width: 57mm x Dia: 30mm</button>
+    </div>
+  </div>
+</div>
+
+<!-- Cotton Balls -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="cttn">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Cotton Balls (1 cotton ball = 0.5g)</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_64.png" alt="cttn">
+    <h6>Available Options</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_64.png')">75g/150pcs</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_64.png')">150g/300pcs</button>
+    </div>
+  </div>
+</div>
+
+<!-- Absorbent Roll -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="abr">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Cotton & Gauze Absorbent Rolls </h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_18.png" alt="abr">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_18.png')">Absorbent Cotton Roll: 1roll - 400grams</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_47.png')">Absorbent Gauze Roll: w/ X-ray lines or w/o X-ray lines Size: 36" x 100Y | Mesh:28 x 24</button>
+    </div>
+  </div>
+</div>
+
+<!-- Bouffant Cap /Clip Cap -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="bouc">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Bouffant Cap /Clip Cap </h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_27.png" alt="bouc">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_27.png')">Size:21" | Blue & Red</button>
+    </div>
+  </div>
+</div>
+
+<!-- Patient / Isolation Gown -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="isl">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Patient / Isolation Gown </h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_14.png" alt="isl">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_14.png')">120cm x 140cm | 60gsm</button>
+    </div>
+  </div>
+</div>
+
+<!-- Disposable Underpads -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="und">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Disposable Underpads </h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_41.png" alt="isl">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_41.png')">90cm x 60cm | 60g</button>
+    </div>
+  </div>
+</div>
+
+<!-- Shoe Cover -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="sh">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Shoe Cover </h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_40.png" alt="sh">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_40.png')">15 x 14cm | 25g</button>
+    </div>
+  </div>
+</div>
+
+<!-- Adult Diaper -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="dia">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Adult Diaper</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_30.png" alt="dia">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_30.png')">Medium</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_30.png')">Large</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_30.png')">Extra Large</button>
+    </div>
+  </div>
+</div>
+
+<!-- Bandages -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="bandag">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Plaster & Elastic Bandages </h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_4.png" alt="bandag">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_4.png')">Plaster of Paris Bandage: <p>4" x 5Y | 12rolls/pack</p> <p> 6" x 5Y | 6rolls/pack</p></button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_12.png')">High Elastic Bandage w/ Metal Clip: <p>2"x 5y</p><p>3"x5y</p><p> 4"x5y</p><p> 6"x5y</p></button>
+    </div>
+  </div>
+</div>
+
+<!-- ECG Papers -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="ecg">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">ECG Paper </h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_42.png" alt="ecg">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_42.png')">80mm x 20M</p></button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_42.png')">50mm x 30M</p></button>
+    </div>
+  </div>
+</div>
+
+<!-- Transparent Tape -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="tape1">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Transparent Tape </h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_49.png" alt="Tape">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_49.png')">2.5cm x 10 Y</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_6.png')">1.25cm x 10 Y</button>
+    </div>
+  </div>
+</div>
+
+<!-- Surgical Tape -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="tape2">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Surgical Paper Tape </h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_67.png" alt="Tape">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_67.png')">2.5cm x 10 Y</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_24.png')">1.25cm x 10 Y</button>
+    </div>
+  </div>
+</div>
+
+<!-- Adhesive Tape -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="tape3">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Adhesive Medical Tape Assorted (10 rolls) "WHITE" </h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_32.png" alt="Tape">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_32.png')">1.25cm x 10Y - 4 rolls</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_32.png')">2.5cm x 10Y - 3 rolls</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_32.png')">5cm x 10Y - 2 rolls</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_32.png')">7.5cm x 10Y - 1 roll</button>
+    </div>
+  </div>
+</div>
+
+<!-- Adhesive Tape -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="tape4">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Adhesive Medical Tape "BROWN" </h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_59.png" alt="Tape">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_59.png')">2.5cm x 5Y - 12 rolls/box</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_59.png')">5cm x 5Y - 6 rolls/box</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_59.png')">7.5cm x 5Y - 6 rolls/box</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_59.png')">10cm x 5Y - 12 rolls/box</button>
+    </div>
+  </div>
+</div>
+
+<!-- Autoclave Tape -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="tape5">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Autoclave Tape </h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_51.png" alt="Tape">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_51.png')">1" x 50M</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_51.png')">3/4 x 50M</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_51.png')">3/4 x 100M</button>
+    </div>
+  </div>
+</div>
+
+<!-- Disposable Safety Razor -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="rzr">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Disposable Safety Razor Double Blade Layer</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+    <div class="offcanvas-body">
+      <img src="images/image_48.png" alt="rzr">
+      <h6>Available Sizes</h6>
+      <div class="list-group">
+        <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_48.png')">Double Blade Layer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Orthopedic Wool Padding -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="wool">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Orthopedic Wool Padding </h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/image_57.png" alt="wool">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_57.png')">4" x 2.7M | 12rolls/pack</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_57.png')">6" x 2.7M | 12s/pack</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_57.png')">4" x 5Y | 12s/pack</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/image_57.png')">6" x 5Y | 12s/packs</button>
+    </div>
+  </div>
+</div>
+
+<!-- Blood Collection Tube Glass -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="tubeglass1">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Blood Collection Tube Glass</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/labkit_image_22.png" alt="tubeglass1">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/labkit_image_22.png')">Red Top Plain Tube Blood Collection Tube Glass - 3ml 13 x 75mm</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/labkit_image_22.png')">Red Top Plain Tube Blood Collection Tube Glass - 5ml 13 x 75mm</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/labkit_image_22.png')">Red Top Plain Tube Blood Collection Tube Glass - 10ml 13 x 100mm</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/labkit_image_11.png')">Yellow Top Gel/Clot Activator Blood Collection Tube Glass - 4ml 13 x 75mm</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/labkit_image_29.png')">Purple Top EDTA K3 Blood Collection Tube Glass - 2ml 13x75mm</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/labkit_image_29.png')">Purple Top EDTA K3 Blood Collection Tube Glass - 5ml 13x75mm</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/labkit_image_15.png')">Blue Top 3.2% Sodium Citrate Blood Collection Tube Glass | 1.8ml 13 x 75mm</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/labkit_image_1.png')">Green Top Lithium Heparin Blood Collection Tube Glass | 4ml 13 x 75mm</button>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- Blood Collection Tube Plastic -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="tubeglass2">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Blood Collection Tube Plastic</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/labkit_image_51.png" alt="tubeglass2">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/labkit_image_51.png')">Red Top Plain Tube Blood Collection Tube 0.5ml Plastic</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/labkit_image_41.png')">Yellow Top Gel/Clot Activator Blood Collection Tube 0.5ml Plastic</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/labkit_image_24.png')">Purple Top EDTA K3 Blood Collection Tube 0.5ml Plastic</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/labkit_image_5.png')">Purple Top EDTA K2 Blood Collection Tube 0.5 ml Plastic | w/ capillary tube</button>
+    </div>
+  </div>
+</div>
+
+<!-- Exactive Vital -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="extal">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Vital Apparatus</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/labkit_image_52.png" alt="extal">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/labkit_image_52.png')">Exactive Vital Glucometer</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/labkit_image_42.png')">Exactive Vital Test Strips individually packed</button>
+    </div>
+  </div>
+</div>
+
+<!-- Priklance -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="prik">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Priklance</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/labkit_image_32.png" alt="prik">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/labkit_image_32.png')">23G - Blue</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/labkit_image_32.png')">21G - Gray</button>
+    </div>
+  </div>
+</div>
+
+<!-- Lancets -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="lance">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Soft Twisted Blood Lancets</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/labkit_image_14.png" alt="lance">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/labkit_image_14.png')">23G</button>
+    </div>
+  </div>
+</div>
+
+<!-- Stool Container -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="stl">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Sterile Stool Container</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/labkit_image_25.png" alt="stl">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/labkit_image_25.png')">60ml | Red Cap Screw T</button>
+    </div>
+  </div>
+</div>
+
+<!-- Sterile Specimen/Sputum Container -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="spc">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Sterile Specimen/Sputum Container</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/labkit_image_43.png" alt="spc">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/labkit_image_43.png')">30ml Clear Cap | Flip Type</button>
+    </div>
+  </div>
+</div>
+
+<!-- Urine Container -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="ur">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Sterile Urine Container & Pediatric Urine Collector</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/labkit_image_18.png" alt="ur">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/labkit_image_18.png')">Sterile Urine Container 60ml Violet/Yellow Cap</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/labkit_image_34.png')">Pediatric Urine Collector Capacity: 200ml</button>
+    </div>
+  </div>
+</div>
+
+<!-- Reagent Strips  -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="urin">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Reagent Strips for Urinalysis</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/labkit_image_4.png" alt="urin">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/labkit_image_4.png')">URS-10T</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/labkit_image_47.png')">URS-4SG</button>
+    </div>
+  </div>
+</div>
+
+<!-- Needle Adapter -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="nee">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Needle Adapter</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/labkit_image_35.png" alt="nee">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/labkit_image_35.png')">Adapter</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Multi-sample Needle -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="munee">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Multi-sample Needle</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/labkit_image_20.png" alt="munee">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/labkit_image_20.png')">Pink G18 x 11/2"</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/labkit_image_20.png')">Yellow G20 x 11/2"</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/labkit_image_20.png')">Green G21 x 11/2"</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/labkit_image_20.png')">Black G22 x 11/4"</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/labkit_image_20.png')">Blue G23 x 11/2"</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Pipettes -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="pip">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Pipette Blue & Yellow Tips</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/labkit_image_55.png" alt="pip">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/labkit_image_55.png')">Blue Tips 200ul - 100ul</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/labkit_image_8.png')">Yellow Tips 10ul-200ul </button>
+    </div>
+  </div>
+</div>
+
+<!-- Glass Slide -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="gls">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Frosted & Plain Glass Slide</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/labkit_image_38.png" alt="gls">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/labkit_image_38.png')">Frosted Glass Slide - (7105)25.4mm x 76.2mm</button>
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/labkit_image_21.png')">Plain Glass Slide - (7102)25.4mm x 76.2mm </button>
+    </div>
+  </div>
+</div>
+<!-- Dengue Rapid Test -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="deng1">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Dengue IgG/igM Rapid Test Cassette</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/rapid_image_10.png" alt="deng1">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/rapid_image_10.png')">Dengue IgG/IgM and NS1 Combo Rapid Test Cassette (Whole Blood/Serum/Plasma)</button>
+    </div>
+  </div>
+</div>
+
+<!-- Dengue NS1 Rapid Test -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="den2">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Dengue NS1 Rapid Test Cassette</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/rapid_image_4.png" alt="den2">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/rapid_image_4.png')">Dengue NS1 Rapid Test Cassette (Whole Blood/Serum/Plasma)</button>
+    </div>
+  </div>
+</div>
+
+<!-- Typhoid Rapid Test -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="deng3">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Typhoid Rapid Test Cassette</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/rapid_image_13.png" alt="deng3">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/rapid_image_13.png')">Typhoid IgG/IgM Rapid Test Cassette (Whole Blood/Serum/Plasma)</button>
+    </div>
+  </div>
+</div>
+
+<!-- Cardiac Rapid Test -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="deng4">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Cardiac Rapid Test Cassette</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img src="images/rapid_image_9.png" alt="deng4">
+    <h6>Available Sizes</h6>
+    <div class="list-group">
+      <button class="list-group-item list-group-item-action" onclick="changeProductImage(this,'images/rapid_image_9.png')">Cardiac Troponin I (cTnI) Rapid Test Cassette(Whole Blood/Serum/Plasma)</button>
+    </div>
+  </div>
+</div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+
+    
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <p>&copy; 2025 i-NEX Philippines Corporation</p>
+    <a href="https://www.gmail.com" target="_blank"><i class="fas fa-envelope"></i></a>
+    <a href="https://www.viber.com/en/" target="_blank"><i class="fab fa-viber"></i></a>
+  </div>
+</footer>
+
+<!-- Bootstrap JS + Custom Script -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function changeProductImage(button, newSrc) {
+  const offcanvas = button.closest('.offcanvas-body');
+  const img = offcanvas.querySelector('img');
+  if (img) img.src = newSrc;
+}
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
